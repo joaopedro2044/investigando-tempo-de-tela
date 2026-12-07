@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investigando nosso tempo de tela</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+}
+
+header {
+    background: linear-gradient(135deg, #176b87, #64ccc5);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px #00000010;
+}
+
+h2 {
+    color: #176b87;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    background: #176b87;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #10546b;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #e0f2f1;
+}
+
+.resultado {
+    background: #e0f2f1;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.barra {
+    background: #e2e8f0;
+    height: 18px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 15px;
+}
+
+.preenchimento {
+    background: #32a6a0;
+    height: 100%;
+    width: 0%;
+}
+
+footer {
+    background: #176b87;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    th, td {
+        padding: 8px 4px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📱 Investigando nosso tempo de tela</h1>
+    <p>Descubra como usamos nosso tempo nos dispositivos digitais!</p>
+</header>
+
+<div class="container">
+
+    <section class="card">
+        <h2>📊 O que é tempo de tela?</h2>
+
+        <p>
+            Tempo de tela é o período que passamos utilizando dispositivos
+            eletrônicos, como celulares, computadores, tablets e televisões.
+        </p>
+
+        <p>
+            Investigar esse tempo ajuda a entender nossos hábitos digitais
+            e perceber como distribuímos nossas atividades durante a semana.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>📝 Registre seu tempo de tela</h2>
+
+        <p>
+            Informe quantas horas e minutos você utilizou dispositivos
+            eletrônicos em cada dia da semana.
+        </p>
+
+        <label>Dia da semana:</label>
+        <select id="dia">
+            <option value="Segunda-feira">Segunda-feira</option>
+            <option value="Terça-feira">Terça-feira</option>
+            <option value="Quarta-feira">Quarta-feira</option>
+            <option value="Quinta-feira">Quinta-feira</option>
+            <option value="Sexta-feira">Sexta-feira</option>
+            <option value="Sábado">Sábado</option>
+            <option value="Domingo">Domingo</option>
+        </select>
+
+        <label>Horas:</label>
+        <input type="number" id="horas" min="0" max="24" value="0">
+
+        <label>Minutos:</label>
+        <input type="number" id="minutos" min="0" max="59" value="0">
+
+        <button onclick="registrar()">Registrar tempo</button>
+
+        <div id="mensagem"></div>
+    </section>
+
+    <section class="card">
+        <h2>📋 Minha planilha semanal</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Dia</th>
+                    <th>Tempo registrado</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabela">
+                <tr><td>Segunda-feira</td><td>Não registrado</td></tr>
+                <tr><td>Terça-feira</td><td>Não registrado</td></tr>
+                <tr><td>Quarta-feira</td><td>Não registrado</td></tr>
+                <tr><td>Quinta-feira</td><td>Não registrado</td></tr>
+                <tr><td>Sexta-feira</td><td>Não registrado</td></tr>
+                <tr><td>Sábado</td><td>Não registrado</td></tr>
+                <tr><td>Domingo</td><td>Não registrado</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>📈 Análise dos resultados</h2>
+
+        <p>
+            Depois de registrar seus dados, clique no botão para descobrir
+            algumas informações sobre seu uso de telas.
+        </p>
+
+        <button onclick="analisar()">Analisar minha semana</button>
+
+        <div class="resultado" id="resultado">
+            Seus resultados aparecerão aqui.
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>💡 O que podemos aprender?</h2>
+
+        <ul>
+            <li>As planilhas ajudam a organizar informações.</li>
+            <li>Os dados permitem identificar padrões de comportamento.</li>
+            <li>Gráficos facilitam a comparação entre diferentes dias.</li>
+            <li>Conhecer nossos hábitos pode ajudar a organizar melhor a rotina.</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>Projeto educativo | Planilhas e investigação de dados 📊</p>
+</footer>
+
+<script>
+const dias = [
+    "Segunda-feira",
+    "Terça-feira",
+    "Quarta-feira",
+    "Quinta-feira",
+    "Sexta-feira",
+    "Sábado",
+    "Domingo"
+];
+
+let registros = {};
+
+function registrar() {
+    let dia = document.getElementById("dia").value;
+    let horas = Number(document.getElementById("horas").value);
+    let minutos = Number(document.getElementById("minutos").value);
+
+    if (
+        !Number.isInteger(horas) ||
+        !Number.isInteger(minutos) ||
+        horas < 0 ||
+        horas > 24 ||
+        minutos < 0 ||
+        minutos > 59 ||
+        (horas === 24 && minutos > 0)
+    ) {
+        document.getElementById("mensagem").innerHTML =
+            "<p style='color:red'>Digite um tempo válido!</p>";
+        return;
+    }
+
+    registros[dia] = horas * 60 + minutos;
+
+    atualizarTabela();
+
+    document.getElementById("mensagem").innerHTML =
+        "<p style='color:green'>Tempo registrado com sucesso!</p>";
+}
+
+function formatarTempo(total) {
+    let horas = Math.floor(total / 60);
+    let minutos = total % 60;
+
+    return horas + "h " + minutos + "min";
+}
+
+function atualizarTabela() {
+    let tabela = document.getElementById("tabela");
+
+    tabela.innerHTML = "";
+
+    dias.forEach(dia => {
+        let tempo = registros[dia];
+
+        tabela.innerHTML += `
+            <tr>
+                <td>${dia}</td>
+                <td>${tempo !== undefined ? formatarTempo(tempo) : "Não registrado"}</td>
+            </tr>
+        `;
+    });
+}
+
+function analisar() {
+    let valores = Object.values(registros);
+
+    if (valores.length === 0) {
+        document.getElementById("resultado").innerHTML =
+            "Registre pelo menos um dia antes de analisar!";
+        return;
+    }
+
+    let total = valores.reduce((soma, valor) => soma + valor, 0);
+    let media = total / valores.length;
+
+    let maiorDia = Object.keys(registros).reduce((a, b) =>
+        registros[a] >= registros[b] ? a : b
+    );
+
+    document.getElementById("resultado").innerHTML = `
+        <strong>📊 Resultado da análise:</strong><br>
+        Dias registrados: ${valores.length} de 7<br>
+        Tempo total: ${formatarTempo(total)}<br>
+        Média por dia registrado: ${formatarTempo(Math.round(media))}<br>
+        Maior tempo de tela: ${maiorDia}<br>
+        Tempo nesse dia: ${formatarTempo(registros[maiorDia])}
+    `;
+}
+</script>
+
+</body>
+</html>
